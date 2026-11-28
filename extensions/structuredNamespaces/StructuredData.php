@@ -885,11 +885,19 @@ abstract class StructuredData {
 			if ($placeIssued) {
 				$pageTitle = "$sourceTitle ($placeIssued)";
 			}
+			else {                // Added Nov 2026 by Janet Bjorndahl
+				return null;
+			}
 		}
 		// Periodical -> title (publisher)
 		else if ($sourceType == 'Periodical') {
-			$publisher = StructuredData::cleanSourcePlace($place);
-			if ($publisher) $pageTitle = "$sourceTitle ($publisher)";
+			$publisher = StructuredData::cleanSourcePlace($publisher);
+			if ($publisher) {
+        $pageTitle = "$sourceTitle ($publisher)";
+			}
+			else {                // Added Nov 2026 by Janet Bjorndahl
+				return null;
+			}
 		}
 		// Book or Article or Miscellaneous-> author. title
 		else {
