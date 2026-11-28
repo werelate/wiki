@@ -245,7 +245,19 @@ class AddPageForm {
 				}
 				else if ($this->namespace == NS_SOURCE) {
 					$title = StructuredData::constructSourceTitle($this->sourceType, $this->sourceTitle, $this->author, $this->place, $this->placeIssued, $this->publisher);
-					if (!$title) $error = 'Please fill in the Source type, Title, and for government / church records: Place covered';
+          $requiredFieldString = "";              // this and related lines added Nov 2026 by Janet Bjorndahl
+          switch($this->sourceType) {
+            case "Government / Church records": 
+              $requiredFieldString = "and Place covered";
+              break;
+            case "Newspaper": 
+              $requiredFieldString = "and Place issued";
+              break;
+            case "Periodical": 
+              $requiredFieldString = "and Publisher";
+              break;
+          }
+					if (!$title) $error = "Please select Source type and enter Title $requiredFieldString";
 				}
 				else if ($this->namespace == NS_PLACE) {
                if (!$this->locatedIn && !$wgUser->isAllowed('patrol')) {
