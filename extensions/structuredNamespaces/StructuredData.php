@@ -891,7 +891,7 @@ abstract class StructuredData {
 		}
 		// Periodical -> title (publisher)
 		else if ($sourceType == 'Periodical') {
-			$publisher = StructuredData::cleanSourcePlace($publisher);
+			$publisher = StructuredData::cleanSourcePublisher($publisher);
 			if ($publisher) {
         $pageTitle = "$sourceTitle ($publisher)";
 			}
