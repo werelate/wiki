@@ -250,12 +250,13 @@ class AddPageForm {
             case "Government / Church records": 
               $requiredFieldString = "and Place covered";
               break;
-            case "Newspaper": 
+/*            case "Newspaper":                   // info might not be obvious or possibly not relevant
               $requiredFieldString = "and Place issued";
               break;
             case "Periodical": 
               $requiredFieldString = "and Publisher";
               break;
+*/              
           }
 					if (!$title) $error = "Please select Source type and enter Title $requiredFieldString";
 				}
