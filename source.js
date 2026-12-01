@@ -48,7 +48,7 @@ function showSourceFields() {
 		break;
 	case 'Periodical':
 		$('#authors_row').show();
-		$('#subtitle_row').hide();
+		$('#subtitle_row').show();
 		$('#publisher_row').show();
 		$('#date_issued_row').hide();
 		$('#place_issued_row').show();

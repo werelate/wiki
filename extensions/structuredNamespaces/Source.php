@@ -891,7 +891,7 @@ END;
 //                    ".</font></p>";
 //      }
       $wgOut->addScript("<script type=\"text/javascript\" src=\"$wgScriptPath/jquery.multiselect2.yui.1.js\"></script>");
-      $wgOut->addScript("<script type=\"text/javascript\" src=\"$wgScriptPath/source.18.js\"></script>");
+      $wgOut->addScript("<script type=\"text/javascript\" src=\"$wgScriptPath/source.19.js\"></script>");
 
 		$tm = new TipManager();
 
@@ -1107,7 +1107,7 @@ END;
       	. (!$sourceType || in_array($sourceType, array('Book', 'Article', 'Government / Church records', 'Periodical', 'Manuscript collection', 'Website', 'Miscellaneous', 'MySource'))
 				? $this->addMultiLineFieldToXml($request->getVal('authors', ''), 'formatAuthor') : '')
       	. $this->addSingleLineFieldToXml($request->getVal('source_title', ''), 'source_title')
-      	. (!$sourceType || in_array($sourceType, array('Book', 'Article', 'Government / Church records', 'Manuscript collection', 'Website', 'Miscellaneous', 'MySource'))
+      	. (!$sourceType || in_array($sourceType, array('Book', 'Article', 'Government / Church records', 'Periodical', 'Manuscript collection', 'Website', 'Miscellaneous', 'MySource'))
       		? $this->addSingleLineFieldToXml($request->getVal('subtitle', ''), 'subtitle') : '')
         .  $this->addMultiLineFieldToXml($request->getVal('alternate_titles', ''), 'formatAltTitle')
       	. (!$sourceType || in_array($sourceType, array('Book', 'Article', 'Government / Church records', 'Periodical', 'Manuscript collection', 'Miscellaneous', 'MySource'))
