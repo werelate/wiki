@@ -624,7 +624,7 @@ abstract class StructuredData {
       }
 	}
 	
-  // This function returns the standardized title of a person or family page for the rename page (SpecialMovepage).   - added Dec 2021 by Janet Bjorndahl
+  // This function returns the standardized title (for selected namespaces) for the rename page (SpecialMovepage).   - added Dec 2021 by Janet Bjorndahl
   // If the page isn't eligible for an auto-standardized title, it returns an empty string (button won't be displayed).
   // Pages for people living prior to 1550 often have user-designed titles to match Wikipedia entries and
   // thus aren't eligible for an auto-standardized title (to minimize the uninformed replacement of user-designed titles). 
@@ -698,6 +698,18 @@ abstract class StructuredData {
         return '';
       }
     }
+    
+    if ($ot->getNamespace() == NS_SOURCE ) {                                              // added Dec 2026 by Janet Bjorndahl
+      $page = new Source($ot->getText());
+	    if ($page) {
+        $page->loadPage();
+		    $pageXml = $page->getPageXml();
+        $nt = StructuredData::constructSourceTitle(@$pageXml->source_type, @$pageXml->source_title, @$pageXml->author, 
+              @$pageXml->place, @$pageXml->place_issued, @$pageXml->publisher);
+        return "Source:" . $nt->getText();
+      }
+    }
+    return '';
   }
   
   private static function compareEventsToCutoff($xml, $cutoffYear) {                      // added Dec 2021 by Janet Bjorndahl
