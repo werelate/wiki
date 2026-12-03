@@ -706,7 +706,9 @@ abstract class StructuredData {
 		    $pageXml = $page->getPageXml();
         $nt = StructuredData::constructSourceTitle(@$pageXml->source_type, @$pageXml->source_title, @$pageXml->author, 
               @$pageXml->place, @$pageXml->place_issued, @$pageXml->publisher);
-        return "Source:" . $nt->getText();
+        if ($nt != null) {
+          return "Source:" . $nt->getText();
+        }
       }
     }
     return '';
