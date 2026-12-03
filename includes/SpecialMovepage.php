@@ -153,7 +153,7 @@ class MovePageForm {
     // If suggested new title not passed in for a person or family page, and the page meets certain criteria, 
     // include a button to redisplay the form with the standardized title as the suggested new title.
     if ( $this->newTitle == '' ) {
-      if ( $ot->getNamespace() == NS_PERSON || $ot->getNamespace() == NS_FAMILY ) {
+      if ( $ot->getNamespace() == NS_PERSON || $ot->getNamespace() == NS_FAMILY || $ot->getNamespace() == NS_SOURCE ) {
         $correctTitle = StructuredData::standardizeTitle($ot);
         if ( $correctTitle!='' ) {
           $standardizetitle = wfMsgHtml( 'standardizetitle' );
