@@ -94,7 +94,7 @@ class DQStats {
 		$dailyCond = 'SUBSTR(a.dqs_date,1,7) = (SELECT MAX(SUBSTR(dqs_date,1,7)) FROM dq_stats) AND a.dqs_date > "' . $earliest_day . '"';
 		$monthlyCond = 'a.dqs_date IN (SELECT MAX(dqs_date) FROM dq_stats GROUP BY SUBSTR(dqs_date,1,7)) AND SUBSTR(a.dqs_date,1,7) > "' . $earliest_month . '"';
     $annualCond = 'a.dqs_date IN (SELECT MAX(dqs_date) from dq_stats GROUP BY SUBSTR(dqs_date,1,4)) 
-                  AND SUBSTR(a.dqs_date,1,7) < "' . $earliest_month . '" AND SUBSTR(a.dqs_date,1,4) >= "' . $earliest_year . '"'; 
+                  AND SUBSTR(a.dqs_date,1,7) <= "' . $earliest_month . '" AND SUBSTR(a.dqs_date,1,4) >= "' . $earliest_year . '"'; 
    
     // Pages impacted
     $wgOut->addHTML('<h2>Number and Percentage of Pages Impacted by Errors and/or Anomalies</h2>');
